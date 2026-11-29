@@ -31,8 +31,8 @@ export const sharedPageComponents: SharedLayout = {
   afterBody: [...recentNotes.map((c) => Component.MobileOnly(c))],
   footer: Component.Footer({
     links: {
-      GitHub: "https://github.com/",
-      Twitter: "https://x.com/",
+      Instagram: "https://www.instagram.com/mirenko0/",
+      Substack: "/substack",
     },
   }),
 }

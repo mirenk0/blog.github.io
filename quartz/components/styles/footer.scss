@@ -12,3 +12,14 @@ footer {
     margin-top: -1rem;
   }
 }
+
+footer .footer-icon {
+  display: inline-flex;
+  align-items: center;
+  color: var(--gray);
+  background: none;
+
+  &:hover {
+    color: var(--secondary);
+  }
+}
