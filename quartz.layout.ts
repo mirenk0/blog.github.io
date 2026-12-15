@@ -24,6 +24,12 @@ const postPlate = Component.ConditionalRender({
   condition: ({ fileData }) => fileData.slug !== "index",
 })
 
+// the homepage is just a large random plate, no title or text
+const homePlate = Component.ConditionalRender({
+  component: Component.PostPlate(),
+  condition: ({ fileData }) => fileData.slug === "index",
+})
+
 // components shared across all pages
 export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
@@ -54,7 +60,7 @@ const left = [
 
 // components for pages that display a single page (e.g. a single note)
 export const defaultContentPageLayout: PageLayout = {
-  beforeBody: [Component.ArticleTitle(), Component.ContentMeta(), Component.TagList()],
+  beforeBody: [homePlate, Component.ArticleTitle(), Component.ContentMeta(), Component.TagList()],
   left,
   right: [
     Component.Graph({
