@@ -5,7 +5,8 @@ import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } fro
 import { classNames } from "../util/lang"
 import { joinSegments, pathToRoot } from "../util/path"
 
-// each plate has two greyscale masks in assets/plates/ink, made from the blue originals:
+// each plate has two alpha masks in assets/plates/ink (greyscale in the alpha channel),
+// made from the blue originals:
 // <name>-light keeps the shadows (blue ink on a light page),
 // <name>-dark keeps the highlights (pale ink on a dark page)
 const plates = [

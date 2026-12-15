@@ -1,6 +1,7 @@
 @use "../../styles/variables.scss" as *;
 
-// plates are greyscale masks over a solid ink colour, so they print onto the page
+// plates are alpha masks (the greyscale plate stored in the alpha channel) over a
+// solid ink colour, so they print onto the page
 // and follow the theme: shadows in blue on light, highlights in pale blue on dark
 :root {
   --plate-ink: #2b29c8;
@@ -23,8 +24,10 @@
     width: 100%;
     height: 100%;
     background-color: var(--plate-ink);
-    -webkit-mask: var(--plate-light) center / contain no-repeat luminance;
-    mask: var(--plate-light) center / contain no-repeat luminance;
+    // alpha masks rather than mask-mode: luminance, which mobile Safari and older
+    // Chrome reject, dropping the mask and leaving a solid block of ink
+    -webkit-mask: var(--plate-light) center / contain no-repeat;
+    mask: var(--plate-light) center / contain no-repeat;
     opacity: 0;
     transition: opacity 0.6s ease;
   }
